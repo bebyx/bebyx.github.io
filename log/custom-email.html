@@ -18,7 +18,7 @@
 
 			<header>
 				<h1>Власний емейл</h1>
-				<small><time datetime="2021-11-20T20:53:00EET">20-11-2021</time></small>
+				<small><time datetime="2021-11-20T20:53:00+02:00">20-11-2021</time></small>
 			</header>
 
 			<p>
@@ -49,12 +49,12 @@
 			</p>
 
 			<p>
-				0. <b>Nanode</b>: Debian 11 з диском, зашифрованим LUKS'ом.</br>
-				1. <b>MariaDB</b> для сховища.</br>
-				2. <b>Postfix</b> як базовий MTA.</br>
-				3. <b>Dovecot</b> для IMAP і LMTP.</br>
-				4. <b>Spamassassin</b> од спаму.</br>
-				5. Зовнішній SMTP від <b>Mailjet</b>, чиї параметри прописую в налаштуваннях самого емейл-клієнта.</br>
+				0. <b>Nanode</b>: Debian 11 з диском, зашифрованим LUKS'ом.<br>
+				1. <b>MariaDB</b> для сховища.<br>
+				2. <b>Postfix</b> як базовий MTA.<br>
+				3. <b>Dovecot</b> для IMAP і LMTP.<br>
+				4. <b>Spamassassin</b> од спаму.<br>
+				5. Зовнішній SMTP від <b>Mailjet</b>, чиї параметри прописую в налаштуваннях самого емейл-клієнта.<br>
 				6. Клієнти — <b>Thunderbird</b> на GNU/Linux і <b>K-8</b> на Android.
 			</p>
 
@@ -99,12 +99,12 @@
 			</p>
 
 			<p>
-				Для <b>base64</b>:</br>
+				Для <b>base64</b>:<br>
 				<code>sudo doveadm pw -s SHA512-CRYPT.base64 -p 'p@$$w0rd' -r 5000` # або .b64</code>
 			</p>
 
 			<p>
-				Для <b>hex</b>:</br>
+				Для <b>hex</b>:<br>
 				<code>sudo doveadm pw -s SHA512-CRYPT.hex -p 'p@$$w0rd' -r 5000</code>
 			</p>
 
@@ -116,24 +116,24 @@
 			</fieldset>
 
 			<p>
-				Швидко перевірити коректність шифрування можна тією ж командою Dovecot'а, наприклад, для b64:</br>
+				Швидко перевірити коректність шифрування можна тією ж командою Dovecot'а, наприклад, для b64:<br>
 				<code>sudo dovecot pw -t {SHA512-CRYPT.B64}ВАШ_ШИФР</code>
 			</p>
 
 			<p>
 				Перш ніж закидати нового шифра до <b>бази даних</b>, пам'ятайте збільшити допустиму кількість символів у відповідній клітинці.
-				Наприклад, для b64:</br>
+				Наприклад, для b64:<br>
 				<code>ALTER TABLE virtual_users MODIFY password VARCHAR(145);</code>
 			</p>
 
 			<p>
 				Отже:
-				<ul>
-					<li><i>105 для дефолту (дає ґайд від Linode)</i></li>
-					<li><i>145 для b64</i></li>
-					<li><i>213 для hex</i></li>
-				</ul>
 			</p>
+			<ul>
+				<li><i>105 для дефолту (дає ґайд від Linode)</i></li>
+				<li><i>145 для b64</i></li>
+				<li><i>213 для hex</i></li>
+			</ul>
 
 			<p>
 				І наостанок поставте в файлі <code>/etc/dovecot/dovecot-sql.conf.ext</code>
@@ -154,33 +154,33 @@
 			</p>
 
 			<p>
-				Відтак потрібно дозволити читати потрібні конфігураційні файли користувачам з не-root груп:</br>
+				Відтак потрібно дозволити читати потрібні конфігураційні файли користувачам з не-root груп:<br>
 				<code>
-					sudo chmod 755 /etc/postfix</br>
-					sudo chmod 644 /etc/postfix/main.cf</br>
-					sudo chmod 644 /etc/postfix/dynamicmaps.cf</br>
+					sudo chmod 755 /etc/postfix<br>
+					sudo chmod 644 /etc/postfix/main.cf<br>
+					sudo chmod 644 /etc/postfix/dynamicmaps.cf<br>
 					sudo chmod 755 /etc/postfix/dynamicmaps.cf.d # опціонально, аби уникнути попереджень у логах
 				</code>
 			</p>
 
 			<p>
-				Результат має бути таким:</br>
+				Результат має бути таким:<br>
 				<code>
-					$ sudo ls -lad /etc/postfix /etc/postfix/main.cf /etc/postfix/dynamicmaps.cf /etc/postfix/dynamicmaps.cf.d</br>
-					drwxr-xr-x 5 root root 4096 Nov 21 18:45 /etc/postfix</br>
-					-rw-r--r-- 1 root root   99 Nov 19 02:06 /etc/postfix/dynamicmaps.cf</br>
-					drwxr-xr-x 2 root root 4096 May  4  2021 /etc/postfix/dynamicmaps.cf.d</br>
+					$ sudo ls -lad /etc/postfix /etc/postfix/main.cf /etc/postfix/dynamicmaps.cf /etc/postfix/dynamicmaps.cf.d<br>
+					drwxr-xr-x 5 root root 4096 Nov 21 18:45 /etc/postfix<br>
+					-rw-r--r-- 1 root root   99 Nov 19 02:06 /etc/postfix/dynamicmaps.cf<br>
+					drwxr-xr-x 2 root root 4096 May  4  2021 /etc/postfix/dynamicmaps.cf.d<br>
 					-rw-r--r-- 1 root root 3537 Nov 19 02:31 /etc/postfix/main.cf
 				</code>
 			</p>
 
 			<p>
-				Коли що, <a href="https://serverfault.com/a/722489/582711" target="_blank">глядіти недоставлені емейли</a> і причини затримки:</br>
+				Коли що, <a href="https://serverfault.com/a/722489/582711" target="_blank">глядіти недоставлені емейли</a> і причини затримки:<br>
 				<code>sudo mailq</code> або <code>sudo postqueue -p</code>
 			</p>
 
 			<p>
-				А форсувати доставку (скажімо, коли вже поправили дозволи конф. файлів):</br>
+				А форсувати доставку (скажімо, коли вже поправили дозволи конф. файлів):<br>
 				<code>sudo postqueue -f</code>
 			</p>
 
@@ -190,7 +190,7 @@
 				Кожен може запустити власний сервер і відравляти повідомлення до скриньок на інших.
 			</p>
 
-			</p>
+			<p>
 				Як і у випадку зі світовою павутиною, всі мейл-сервери не мають належати кільком ІТ-гігантам.
 			</p>
 			<p>
